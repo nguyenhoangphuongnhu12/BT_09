@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head><meta charset="UTF-8"><title>Chi tiết sản phẩm</title></head>
+<body>
+<main layout:fragment="content">
+    <a class="back-link" th:href="@{/products}"><i class="bi bi-arrow-left me-2"></i>Tiếp tục mua sắm</a>
+    <section class="product-detail">
+        <div class="product-detail-image-wrap">
+            <img class="product-detail-image" th:if="${product.imageUrl != null and !#strings.isEmpty(product.imageUrl)}"
+                 th:src="${#strings.contains(product.imageUrl, '|') ? #strings.substringBefore(product.imageUrl, '|') : product.imageUrl}"
+                 th:alt="${product.name}">
+            <img class="product-detail-image" th:unless="${product.imageUrl != null and !#strings.isEmpty(product.imageUrl)}"
+                 src="/images/product-placeholder.svg" alt="Chưa có ảnh sản phẩm">
+        </div>
+        <div class="product-detail-info">
+            <p class="eyebrow">IOSTARShop · CHI TIẾT SẢN PHẨM</p>
+            <h1 th:text="${product.name}">Tên sản phẩm</h1>
+            <strong class="price product-detail-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 2, 'POINT')} + ' ₫'">0 ₫</strong>
+            <p class="product-detail-description" th:text="${product.description} ?: 'Sản phẩm chất lượng từ IOSTARShop.'">Mô tả sản phẩm</p>
+            <div class="product-detail-meta">
+                <span><i class="bi bi-patch-check me-2"></i>Sản phẩm từ IOSTARShop</span>
+                <span><i class="bi bi-truck me-2"></i>Hỗ trợ tư vấn và giao hàng</span>
+            </div>
+            <a class="button button-primary" th:href="@{/products}">Quay lại cửa hàng</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head><meta charset="UTF-8"><title>Quản lý sản phẩm</title></head>
+<body>
+<main layout:fragment="content" sec:authorize="hasRole('ADMIN')">
+    <div class="page-heading">
+        <div><p class="eyebrow">KHU VỰC QUẢN TRỊ</p><h1>Quản lý sản phẩm</h1><p class="page-subtitle">Danh mục sản phẩm của IOSTARShop.</p></div>
+        <a class="button button-primary" th:href="@{/admin/products/new}"><i class="bi bi-plus-lg me-2"></i>Thêm sản phẩm</a>
+    </div>
+    <div class="alert success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <form class="search-bar" method="get" th:action="@{/admin/products}">
+        <div class="input-icon search-input"><i class="bi bi-search"></i><input type="search" name="keyword" th:value="${keyword}" placeholder="Tìm theo tên hoặc mô tả"></div>
+        <button class="button button-primary" type="submit">Tìm kiếm</button>
+    </form>
+    <div class="table-wrap">
+        <table class="admin-product-table">
+            <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Người tạo</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${products.content}">
+                <td class="admin-product-name">
+                    <img th:if="${p.imageUrl != null and !#strings.isEmpty(p.imageUrl)}"
+                         th:src="${#strings.contains(p.imageUrl, '|') ? #strings.substringBefore(p.imageUrl, '|') : p.imageUrl}" th:alt="${p.name}">
+                    <img th:unless="${p.imageUrl != null and !#strings.isEmpty(p.imageUrl)}"
+                         src="/images/product-placeholder.svg" alt="Chưa có ảnh sản phẩm">
+                    <span><strong th:text="${p.name}">Tên sản phẩm</strong><small th:text="${p.description}">Mô tả</small></span>
+                </td>
+                <td th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 2, 'POINT')} + ' ₫'">0 ₫</td>
+                <td th:text="${p.username}">username</td>
+                <td th:text="${#temporals.format(p.createdAt, 'dd/MM/yyyy')}">Ngày</td>
+                <td class="actions">
+                    <a class="button button-small button-outline" th:href="@{/admin/products/{id}/edit(id=${p.id})}">Sửa</a>
+                    <form th:action="@{/admin/products/{id}/delete(id=${p.id})}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button class="button button-small button-danger" type="submit" data-confirm="Bạn có chắc muốn xóa sản phẩm này?">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${products.empty}"><td colspan="5" class="empty-cell">Chưa có sản phẩm.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav aria-label="Điều hướng trang quản lý sản phẩm" th:if="${products.totalPages > 1}">
+        <ul class="pagination pagination-bar">
+            <li class="page-item" th:classappend="${!products.hasPrevious()} ? ' disabled' : ''"><a class="page-link" th:href="@{/admin/products(page=${products.number - 1},keyword=${keyword})}">← Trước</a></li>
+            <li class="page-item disabled"><span class="page-link" th:text="|Trang ${products.number + 1} / ${products.totalPages}|">Trang</span></li>
+            <li class="page-item" th:classappend="${!products.hasNext()} ? ' disabled' : ''"><a class="page-link" th:href="@{/admin/products(page=${products.number + 1},keyword=${keyword})}">Sau →</a></li>
+        </ul>
+    </nav>
+</main>
+</body>
+</html>

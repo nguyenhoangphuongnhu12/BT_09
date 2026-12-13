@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head><meta charset="UTF-8"><title>Đã xảy ra lỗi</title></head>
+<body>
+<main layout:fragment="content" class="empty-state">
+    <h1>Không thể hoàn tất yêu cầu</h1>
+    <p th:text="${errorMessage ?: 'Vui lòng kiểm tra dữ liệu và thử lại.'}">Vui lòng thử lại.</p>
+    <a class="button button-primary" th:href="@{/}">Về trang chủ</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head><meta charset="UTF-8"><title>Cửa hàng</title></head>
+<body>
+<main layout:fragment="content">
+    <section class="store-hero">
+        <div>
+            <p class="eyebrow">IOSTARShop · CỬA HÀNG</p>
+            <h1>Chào mừng, <span th:text="${customerName}">bạn</span>!</h1>
+            <p>Khám phá và tìm sản phẩm phù hợp từ bộ sưu tập IOSTARShop.</p>
+        </div>
+        <form class="store-search store-search-large" method="get" th:action="@{/products}">
+            <label class="visually-hidden" for="catalog-search">Tìm kiếm sản phẩm</label>
+            <i class="bi bi-search"></i>
+            <input id="catalog-search" type="search" name="keyword" th:value="${keyword}" placeholder="Tên sản phẩm hoặc mô tả">
+            <button class="button button-primary" type="submit">Tìm kiếm</button>
+        </form>
+    </section>
+    <div class="catalog-heading">
+        <h2>Sản phẩm nổi bật</h2>
+        <span th:text="|${products.totalElements} sản phẩm|">0 sản phẩm</span>
+    </div>
+    <div class="product-grid storefront-grid">
+        <article class="product-card storefront-card" th:each="p : ${products.content}">
+            <a class="product-card-link" th:href="@{/products/{id}(id=${p.id})}">
+                <img class="product-image" th:if="${p.imageUrl != null and !#strings.isEmpty(p.imageUrl)}"
+                     th:src="${#strings.contains(p.imageUrl, '|') ? #strings.substringBefore(p.imageUrl, '|') : p.imageUrl}"
+                     th:alt="${p.name}">
+                <img class="product-image" th:unless="${p.imageUrl != null and !#strings.isEmpty(p.imageUrl)}"
+                     src="/images/product-placeholder.svg" alt="Chưa có ảnh sản phẩm">
+                <div class="product-content">
+                    <span class="product-category"><i class="bi bi-stars"></i> IOSTARShop</span>
+                    <h2 th:text="${p.name}">Tên sản phẩm</h2>
+                    <p class="product-description" th:text="${p.description}">Mô tả sản phẩm</p>
+                    <strong class="price" th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 2, 'POINT')} + ' ₫'">0 ₫</strong>
+                </div>
+            </a>
+            <div class="product-card-actions">
+                <a class="button button-primary" th:href="@{/products/{id}(id=${p.id})}">Xem chi tiết <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+        </article>
+        <p class="empty-cell" th:if="${products.empty}">Chưa có sản phẩm phù hợp.</p>
+    </div>
+    <nav aria-label="Điều hướng trang sản phẩm" th:if="${products.totalPages > 1}">
+        <ul class="pagination pagination-bar">
+            <li class="page-item" th:classappend="${!products.hasPrevious()} ? ' disabled' : ''">
+                <a class="page-link" th:href="@{/products(page=${products.number - 1},keyword=${keyword})}" aria-label="Trang trước">← Trước</a>
+            </li>
+            <li class="page-item disabled"><span class="page-link" th:text="|Trang ${products.number + 1} / ${products.totalPages}|">Trang</span></li>
+            <li class="page-item" th:classappend="${!products.hasNext()} ? ' disabled' : ''">
+                <a class="page-link" th:href="@{/products(page=${products.number + 1},keyword=${keyword})}" aria-label="Trang sau">Sau →</a>
+            </li>
+        </ul>
+    </nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <section class="hero portal-hero">
+        <div class="hero-copy">
+            <p class="eyebrow">IOSTARShop · KHÔNG GIAN TÀI KHOẢN</p>
+            <h1>Xin chào, <span th:text="${#authentication.principal.fullName}">bạn</span>!</h1>
+            <p sec:authorize="hasRole('ADMIN')">Chào mừng đến với khu vực quản trị tài khoản. Phiên đăng nhập của bạn đang được bảo vệ.</p>
+            <p sec:authorize="hasRole('USER')">Bạn đã đăng nhập thành công. Tại đây bạn có thể xem thông tin phiên và quyền truy cập của mình.</p>
+        </div>
+        <aside class="dashboard-overview">
+            <div class="overview-heading">
+                <span class="overview-icon"><i class="bi bi-shield-check"></i></span>
+                <div><strong>Tổng quan bảo mật</strong><small>Spring Security · Phiên hiện tại</small></div>
+            </div>
+            <div class="stats">
+                <article class="stat-card">
+                    <span>Trạng thái</span>
+                    <strong class="status-value">Đang hoạt động</strong>
+                    <small>Đã xác thực</small>
+                </article>
+                <article class="stat-card">
+                    <span>Vai trò</span>
+                    <strong class="role-value" th:text="${#authentication.principal.role}">ROLE_USER</strong>
+                    <small>Quyền tài khoản</small>
+                </article>
+                <article class="stat-card personal-stat">
+                    <span>Đăng nhập với</span>
+                    <strong th:text="${#authentication.name}">username</strong>
+                </article>
+            </div>
+        </aside>
+    </section>
+
+    <section class="quick-actions">
+        <div class="section-title">
+            <p class="eyebrow">ACCESS CONTROL</p>
+            <h2>Quyền hạn được cấp</h2>
+        </div>
+        <div class="authority-grid">
+            <article class="authority-card" th:each="authority : ${#authentication.authorities}">
+                <span class="authority-icon"><i class="bi bi-patch-check"></i></span>
+                <div><small>Granted authority</small><strong th:text="${authority.authority}">ROLE_USER</strong></div>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

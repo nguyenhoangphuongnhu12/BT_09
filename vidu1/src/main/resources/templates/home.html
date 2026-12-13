@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head th:replace="~{layouts/layout :: head('Trang chủ')}"></head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="portal-main">
+    <section class="portal-hero" sec:authorize="isAuthenticated()">
+        <div class="portal-copy">
+            <p class="eyebrow">IOSTARShop · CỔNG THÔNG TIN TÀI KHOẢN</p>
+            <h1>Chào mừng trở lại, <span sec:authentication="name">tài khoản</span></h1>
+            <p>Quản lý phiên đăng nhập và xem các quyền bảo mật đang được cấp cho tài khoản của bạn.</p>
+            <div class="hero-status"><span class="status-dot"></span> Phiên đăng nhập đang hoạt động</div>
+        </div>
+        <aside class="security-panel">
+            <div class="panel-heading">
+                <span class="panel-icon">SEC</span>
+                <div><strong>Trạng thái bảo mật</strong><small>Spring Security</small></div>
+            </div>
+            <div class="security-state">
+                <span class="security-check">✓</span>
+                <div><strong>Đã xác thực</strong><small>Tài khoản hiện tại đã đăng nhập an toàn.</small></div>
+            </div>
+            <div class="security-detail">
+                <span>Tài khoản</span>
+                <strong sec:authentication="name">user@example.com</strong>
+            </div>
+        </aside>
+    </section>
+
+    <section class="guest-panel" sec:authorize="!isAuthenticated()">
+        <p class="eyebrow">IOSTARShop · CỔNG THÔNG TIN TÀI KHOẢN</p>
+        <h1>Chào mừng bạn</h1>
+        <p>Đăng nhập để xem trạng thái phiên và quyền hạn tài khoản.</p>
+        <a class="button button-primary" th:href="@{/login}">Đăng nhập</a>
+    </section>
+
+    <section class="authority-section" sec:authorize="isAuthenticated()">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">ACCESS CONTROL</p>
+                <h2>Quyền hạn tài khoản</h2>
+            </div>
+            <span class="section-note">Được Spring Security xác nhận</span>
+        </div>
+        <div class="authority-grid">
+            <article class="authority-card" th:each="authority : ${#authentication.authorities}">
+                <span class="authority-mark" aria-hidden="true">✓</span>
+                <div><small>Granted authority</small><strong th:text="${authority.authority}">ROLE_USER</strong></div>
+            </article>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

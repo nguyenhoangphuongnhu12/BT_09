@@ -1,0 +1,18 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build output
+target/
+**/target/
+*.class
+*.log
+
+# IDE / tooling
+.idea/
+*.iml
+.vscode/
+.github/modernize/

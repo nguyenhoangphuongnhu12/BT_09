@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head><meta charset="UTF-8"><title>Quản trị cửa hàng</title></head>
+<body>
+<main layout:fragment="content" sec:authorize="hasRole('ADMIN')">
+    <section class="admin-welcome">
+        <div>
+            <p class="eyebrow">IOSTARShop · KHÔNG GIAN QUẢN LÝ CỬA HÀNG</p>
+            <h1>Tổng quan cửa hàng</h1>
+            <p>Quản lý danh mục sản phẩm và tài khoản người dùng tại một nơi.</p>
+        </div>
+        <a class="button button-outline" th:href="@{/home}"><i class="bi bi-shop me-2"></i>Xem trang Cửa hàng</a>
+    </section>
+    <section class="admin-stats-section">
+        <h2>Thống kê cửa hàng</h2>
+        <div class="admin-stats">
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon"><i class="bi bi-box-seam"></i></span>
+                <div><small>Tổng sản phẩm</small><strong th:text="${productCount}">0</strong></div>
+            </article>
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon users"><i class="bi bi-people"></i></span>
+                <div><small>Tài khoản người dùng</small><strong th:text="${userCount}">0</strong></div>
+            </article>
+            <a class="admin-stat-card admin-shortcut" th:href="@{/admin/products}">
+                <span class="admin-stat-icon add"><i class="bi bi-plus-lg"></i></span>
+                <div><small>Thao tác nhanh</small><strong>Quản lý sản phẩm</strong></div>
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+        </div>
+    </section>
+    <section class="admin-shortcuts">
+        <a class="admin-shortcut-card" th:href="@{/admin/products}">
+            <i class="bi bi-box-seam"></i><span><strong>Quản lý sản phẩm</strong><small>Thêm, chỉnh sửa hoặc gỡ sản phẩm</small></span><i class="bi bi-arrow-right"></i>
+        </a>
+        <a class="admin-shortcut-card" th:href="@{/admin/users}">
+            <i class="bi bi-person-gear"></i><span><strong>Quản lý người dùng</strong><small>Vai trò và trạng thái tài khoản</small></span><i class="bi bi-arrow-right"></i>
+        </a>
+    </section>
+</main>
+</body>
+</html>

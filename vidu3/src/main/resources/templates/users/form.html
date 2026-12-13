@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head><meta charset="UTF-8"><title>Thông tin người dùng</title></head>
+<body>
+<main layout:fragment="content" sec:authorize="hasRole('ADMIN')">
+    <section class="form-card">
+        <a class="back-link" th:href="@{/admin/users}">← Danh sách người dùng</a>
+        <h1 th:text="${form.id == null} ? 'Tạo người dùng' : 'Cập nhật người dùng'">Người dùng</h1>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+        <form th:action="${formAction}" th:object="${form}" method="post" class="form-grid two-col">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label for="username">Tên đăng nhập</label>
+            <input id="username" th:field="*{username}" maxlength="100" required>
+            <small class="field-error" th:errors="*{username}"></small>
+            <label for="email">Email</label>
+            <input id="email" type="email" th:field="*{email}" required>
+            <label for="fullName">Họ và tên</label>
+            <input id="fullName" th:field="*{fullName}" required>
+            <label for="images">Ảnh đại diện URL</label>
+            <input id="images" type="url" th:field="*{images}" placeholder="https://...">
+            <label for="password">Mật khẩu <span class="muted">(để trống giữ mật khẩu hiện tại)</span></label>
+            <input id="password" type="password" th:field="*{password}" th:required="${form.id == null}">
+            <label for="roleName">Vai trò</label>
+            <select id="roleName" th:field="*{roleName}">
+                <option value="ROLE_USER">ROLE_USER</option>
+                <option value="ROLE_ADMIN">ROLE_ADMIN</option>
+            </select>
+            <label class="checkbox-label" for="enabled">
+                <input id="enabled" type="checkbox" th:field="*{enabled}"> Tài khoản đã kích hoạt
+            </label>
+            <button class="button button-primary" type="submit">Lưu người dùng</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

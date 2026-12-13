@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<body>
+<header class="topbar" th:fragment="header">
+    <a class="brand" th:href="@{/home}">
+        <span class="brand-mark"><i class="bi bi-bag-heart-fill"></i></span>
+        <span>IOSTARShop</span>
+    </a>
+    <nav class="nav-links customer-nav" sec:authorize="hasRole('USER')">
+        <a class="nav-item-link" th:href="@{/home}"><i class="bi bi-house"></i> Trang chủ</a>
+    </nav>
+    <nav class="nav-links admin-nav" sec:authorize="hasRole('ADMIN')">
+        <a class="nav-item-link" th:href="@{/admin/dashboard}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a class="nav-item-link" th:href="@{/admin/products}"><i class="bi bi-box-seam"></i> Sản phẩm</a>
+        <a class="nav-item-link" th:href="@{/admin/users}"><i class="bi bi-people"></i> Người dùng</a>
+        <a class="nav-item-link store-switch" th:href="@{/home}"><i class="bi bi-shop"></i> Xem cửa hàng</a>
+    </nav>
+    <div class="account">
+        <div class="dropdown" sec:authorize="isAuthenticated()" th:with="profile=${#authentication.principal}">
+            <button class="profile-trigger" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img class="avatar" th:if="${profile.images != null and !#strings.isEmpty(profile.images)}"
+                     th:src="${profile.images}" alt="Ảnh đại diện"
+                     onerror="this.onerror=null;this.src='/images/avatar-default.svg';">
+                <span class="avatar avatar-placeholder" role="img" aria-label="Ảnh đại diện mặc định"
+                      th:unless="${profile.images != null and !#strings.isEmpty(profile.images)}">
+                    <i class="bi bi-person-fill"></i>
+                </span>
+                <span class="profile-label">
+                    <strong sec:authentication="name">username</strong>
+                    <small sec:authorize="hasRole('ADMIN')" class="role-badge badge-admin">Quản trị viên</small>
+                    <small sec:authorize="hasRole('USER')" class="role-badge">Khách hàng</small>
+                </span>
+                <i class="bi bi-chevron-down"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end profile-menu">
+                <li class="profile-summary">
+                    <strong th:text="${profile.fullName}">Tên người dùng</strong>
+                    <small th:text="${profile.email}">email@example.com</small>
+                    <span class="role-badge badge-admin" sec:authorize="hasRole('ADMIN')">Quản trị viên</span>
+                    <span class="role-badge" sec:authorize="hasRole('USER')">Khách hàng</span>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" th:href="@{/profile}"><i class="bi bi-person me-2"></i>Hồ sơ cá nhân</a></li>
+                <li sec:authorize="hasRole('USER')"><a class="dropdown-item" th:href="@{/profile#password}"><i class="bi bi-key me-2"></i>Đổi mật khẩu</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form th:action="@{/logout}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+        <div class="guest-actions" sec:authorize="!isAuthenticated()">
+            <a class="nav-item-link" th:href="@{/login}">Đăng nhập</a>
+            <a class="button button-primary" th:href="@{/register}">Tạo tài khoản</a>
+        </div>
+    </div>
+</header>
+</body>
+</html>
